@@ -44,7 +44,7 @@ def main():
         "enableGpu": False,
         "enableTpu": False,
         "enableInternet": True,
-        "datasetDataSources": [],
+        "datasetDataSources": [os.environ.get("KAGGLE_DATASET", "iirahal/rahal-flow-clips")],
         "competitionDataSources": [],
         "kernelDataSources": [],
         "modelDataSources": [],
