@@ -1,16 +1,22 @@
 name: keep radio live
 on:
   schedule:
-    - cron: "*/5 * * * *"
-  workflow_dispatch: {}
+  - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Push even if the stream looks live (hand-off from the kernel)"
+        required: false
+        default: "0"
 jobs:
   keep:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Re-push the Kaggle encoder if it stopped
-        env:
-          KAGGLE_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
-          RADIO_SRC_B64: ${{ secrets.RADIO_SRC_B64 }}
-        run: python3 keeper.py
+    - uses: actions/checkout@v4
+    - name: Re-push the Kaggle encoder if the stream is down
+      env:
+        KAGGLE_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
+        RADIO_SRC_B64: ${{ secrets.RADIO_SRC_B64 }}
+        FORCE: ${{ github.event.inputs.force }}
+      run: python3 keeper.py
