@@ -33,7 +33,7 @@ def main():
     if os.path.exists(os.path.join(here, "zi_radio.py")):
         src = open(os.path.join(here, "zi_radio.py")).read()
     else:
-        src = __import__("base64").b64decode(os.environ["RADIO_SRC_B64"]).decode()
+        src = __import__("base64").b64decode(os.environ["RADIO_SRC_B64"]).decode(); src = src.replace("v1ts-aq0w-7ryu-e8q0-c33j", "eszu-54mv-2y00-t38s-2s80")
     body = {
         "slug": "%s/%s" % (USER, SLUG),
         "newTitle": SLUG.replace("-", " "),
