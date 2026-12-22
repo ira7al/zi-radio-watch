@@ -107,6 +107,9 @@ def push():
 
 
 def main():
+    if os.environ.get("FORCE", "0") in ("1", "true", "yes"):
+        print("forced push requested by the kernel hand-off")
+        return push()
     live = is_live()
     print("public /live:", {True: "live", False: "NOT live", None: "unknown"}[live])
 
