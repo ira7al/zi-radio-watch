@@ -108,8 +108,22 @@ def push():
 
 def main():
     if os.environ.get("FORCE", "0") in ("1", "true", "yes"):
-        print("forced push requested by the kernel hand-off")
-        return push()
+        # Hand-off from the kernel: it asks a few minutes before its own exit.
+        # Never start a second session while the old one still feeds YouTube -
+        # two ingestions on one key make YouTube refuse the stream.
+        print("hand-off requested: waiting for the running session to finish")
+        for _ in range(60):
+            try:
+                status = call("%s/kernels/status?userName=%s&kernelSlug=%s" % (API, USER, SLUG)).get("status")
+            except Exception as e:  # noqa: BLE001
+                print("status check failed:", repr(e))
+                status = None
+            if status not in ("running", "queued"):
+                print("kernel is", status, "- pushing the replacement now")
+                return push()
+            time.sleep(15)
+        print("kernel still busy after 15 minutes - leaving it alone")
+        return 0
     live = is_live()
     print("public /live:", {True: "live", False: "NOT live", None: "unknown"}[live])
 
